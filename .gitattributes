@@ -1,0 +1,2 @@
+# GitHub rejects files over 100 MB; the rendered film is 136,533,758 bytes.
+*.mp4 filter=lfs diff=lfs merge=lfs -text

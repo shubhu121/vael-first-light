@@ -1,0 +1,13 @@
+# Dependencies
+node_modules/
+
+# HyperFrames machine-only caches and generated media scratch
+film/.hyperframes/
+film/.thumbnails/
+film/.waveform-cache/
+.media/
+
+# OS and editor noise
+.DS_Store
+Thumbs.db
+*.log

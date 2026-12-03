@@ -1,0 +1,109 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--color-ink, #eaf7f4);
+      font-family: "Inter", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    #titles-scrim {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 78% 82% at 50% 50%, rgba(4, 20, 26, 0.86) 0%, rgba(4, 20, 26, 0.66) 46%, rgba(4, 20, 26, 0.2) 100%);
+    }
+    #titles-card {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    #titles-lockup {
+      width: 1200px;
+      text-align: center;
+    }
+    #titles-name {
+      font-size: 96px;
+      font-weight: 900;
+      line-height: 1;
+      letter-spacing: 0.42em;
+      margin-right: -0.42em;
+    }
+    #titles-sub {
+      margin-top: 24px;
+      margin-right: -0.62em;
+      font-size: 30px;
+      font-weight: 700;
+      line-height: 1.2;
+      letter-spacing: 0.62em;
+      color: var(--color-teal, #86e6d6);
+    }
+    #titles-rule {
+      width: 120px;
+      height: 2px;
+      margin: 36px auto 0;
+      background: var(--color-accent, #ffcb7d);
+    }
+    #titles-tag {
+      margin-top: 36px;
+      font-size: 40px;
+      font-weight: 400;
+      line-height: 1.2;
+    }
+    #titles-cta {
+      display: inline-block;
+      margin-top: 46px;
+      padding: 16px 36px;
+      border: 1.5px solid rgba(134, 230, 214, 0.55);
+      border-radius: 10px;
+      background: rgba(5, 22, 27, 0.58);
+      font-size: 30px;
+      font-weight: 700;
+      line-height: 1.2;
+      letter-spacing: 0.02em;
+    }
+    #titles-cta-detail {
+      margin-top: 18px;
+      font-size: 28px;
+      font-weight: 400;
+      line-height: 1.2;
+      color: rgba(234, 247, 244, 0.72);
+    }
+  </style>
+  <div id="root" data-composition-id="titles" data-width="1920" data-height="1080">
+    <div id="titles-scrim" class="clip" data-start="0" data-duration="6.2" data-track-index="1"></div>
+    <div id="titles-card" class="clip" data-start="0.6" data-duration="5.6" data-track-index="2">
+      <div id="titles-lockup">
+        <div id="titles-name" data-var-text="title">VAEL</div>
+        <div id="titles-sub" data-var-text="subtitle">FIRST LIGHT</div>
+        <div id="titles-rule"></div>
+        <div id="titles-tag" data-var-text="tagline">Step into the picture</div>
+        <div id="titles-cta" data-var-text="cta">Play the game</div>
+        <div id="titles-cta-detail" data-var-text="cta-detail">game/dist/vael.html</div>
+      </div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // The ground darkens around the middle; the planet and the lanterns stay visible at the edges.
+    tl.fromTo("#titles-scrim", { opacity: 0 }, { opacity: 1, duration: 0.9, ease: "power2.inOut" }, 0);
+    // The name wipes in from the left and settles.
+    tl.fromTo(
+      "#titles-name",
+      { clipPath: "inset(0% 100% 0% 0%)", filter: "blur(6px)" },
+      { clipPath: "inset(0% 0% 0% 0%)", filter: "blur(0px)", duration: 0.7, ease: "power3.out" },
+      0.6,
+    );
+    tl.fromTo("#titles-sub", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power4.out" }, 1.25);
+    tl.fromTo("#titles-rule", { scaleX: 0 }, { scaleX: 1, duration: 0.5, ease: "power3.out" }, 1.4);
+    tl.fromTo("#titles-tag", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.22, ease: "power4.out" }, 1.75);
+    tl.fromTo("#titles-cta", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.25, ease: "power4.out" }, 2.45);
+    tl.fromTo("#titles-cta-detail", { opacity: 0 }, { opacity: 1, duration: 0.25, ease: "power1.out" }, 2.6);
+    window.__timelines["titles"] = tl;
+  </script>
+</template>

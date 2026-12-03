@@ -1,0 +1,11 @@
+{
+  "requests": [
+    {
+      "prompt": "Photorealistic wide landscape of a lush alien exoplanet, like a screenshot from a next-generation open-world game at ultra quality. In the foreground, strange yet beautiful vegetation: tall frond trees with teal and magenta leaves, coral-like shrubs, glowing bulb flowers, and curling ferns on dark mossy rock. A clear stream winds through violet grass toward a turquoise lake in the middle distance, with layered cliffs and misty mountains beyond. The sky is a deep teal-to-amber dusk gradient with a huge ringed gas giant above the horizon, two small moons, and a faint starfield. Soft volumetric light, thin fog in the valleys, crisp fine detail, natural cinematic composition. Full-frame image with no people, no buildings, and no text.",
+      "aspect_ratio": "16:9",
+      "area": "4K",
+      "n": 1,
+      "output_file": "alien-exoplanet-4k"
+    }
+  ]
+}

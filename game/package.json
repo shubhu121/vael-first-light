@@ -1,0 +1,16 @@
+{
+  "name": "vael",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Vael - a first-person xenobotany exploration game built from the alien exoplanet art piece",
+  "type": "module",
+  "scripts": {
+    "dev": "node server.mjs",
+    "build": "node build.mjs",
+    "start": "node build.mjs && node server.mjs --dist"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "three": "^0.187.0"
+  }
+}
